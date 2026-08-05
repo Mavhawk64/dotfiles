@@ -11,6 +11,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
+repo_dir="${DOTFILES_DIR:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
+# shellcheck source=../scripts/configure-node-ca.sh
+source "$repo_dir/scripts/configure-node-ca.sh"
+
 if ! command -v npm >/dev/null 2>&1; then
   echo "npm is required for the Codex CLI." >&2
   exit 1

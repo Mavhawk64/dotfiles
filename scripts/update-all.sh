@@ -5,6 +5,8 @@ repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.cargo/bin:$HOME/.juliaup/bin:$PATH"
 # shellcheck source=detect-distro.sh
 source "$repo_dir/scripts/detect-distro.sh"
+# shellcheck source=configure-node-ca.sh
+source "$repo_dir/scripts/configure-node-ca.sh"
 
 failures=()
 run_update() {
