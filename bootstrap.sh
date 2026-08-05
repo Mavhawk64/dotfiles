@@ -18,6 +18,7 @@ clone_or_update https://github.com/zsh-users/zsh-autosuggestions "$HOME/.oh-my-z
 clone_or_update https://github.com/zsh-users/zsh-syntax-highlighting.git "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 mkdir -p "$HOME/.config/zsh"
+backup_link "$repo_dir/git/.gitconfig" "$HOME/.gitconfig"
 backup_link "$repo_dir/zsh/.zshrc" "$HOME/.zshrc"
 backup_link "$repo_dir/zsh/.p10k.zsh" "$HOME/.p10k.zsh"
 backup_link "$repo_dir/zsh/distro.zsh" "$HOME/.config/zsh/distro.zsh"

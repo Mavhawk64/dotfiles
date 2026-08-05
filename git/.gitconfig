@@ -1,0 +1,27 @@
+[user]
+    name = Maverick Berkland
+    email = mavberk@gmail.com
+
+[init]
+    defaultBranch = main
+
+[core]
+    editor = nvim
+
+[push]
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+
+[pull]
+    rebase = false
+
+[merge]
+    conflictStyle = zdiff3
+
+[rerere]
+    enabled = true
+
+[include]
+    path = ~/.gitconfig.local
