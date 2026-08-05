@@ -1,0 +1,4 @@
+# Machine-specific settings. Copy to ~/.config/zsh/local.zsh.
+# export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+# [[ -d "$HOME/.juliaup/bin" ]] && path=("$HOME/.juliaup/bin" $path)
+# [[ -d /usr/local/go/bin ]] && path=(/usr/local/go/bin $path)

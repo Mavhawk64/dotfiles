@@ -1,12 +1,3 @@
-local.zsh
-*.swp
-*.swo
+zsh/local.zsh
+*.backup.*
 .DS_Store
-
-.zcompdump*
-.zcompcache*
-
-.zsh_history
-.bash_history
-
-.cache/
