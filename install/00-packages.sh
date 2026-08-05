@@ -20,7 +20,13 @@ case "$DOTFILES_DISTRO" in
     ;;
   arch)
     sudo pacman -Syu --needed --noconfirm \
-      "${common[@]}" openssh xz gcc openssl
+      "${common[@]}" base-devel openssh xz gcc openssl
+    if ! locale -a 2>/dev/null | grep -qi '^en_US\.utf8$'; then
+      sudo sed -i \
+        's/^#[[:space:]]*\(en_US\.UTF-8[[:space:]]\+UTF-8\)/\1/' \
+        /etc/locale.gen
+      sudo locale-gen
+    fi
     ;;
   fedora)
     sudo dnf install -y \
