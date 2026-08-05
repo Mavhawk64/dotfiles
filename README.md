@@ -34,13 +34,13 @@ Native package managers install the compiler toolchain and baseline utilities ne
 - Utilities: bat, eza, fd, ripgrep, fzf, zoxide, tree, jq, and yq
 - Git: GitHub CLI, lazygit, Git LFS, delta, and tig
 - Development: just, uv, Ninja, direnv, hyperfine, tokei, shellcheck, yamllint, Terraform, and Ansible
-- Languages: Go, Node.js, Python 3.14, and Python 3.12, including Tkinter for both Python versions
+- Languages: Go, Node.js, Python 3.14, Python 3.12, Tkinter for both Python versions, and Juliaup with the current Julia release
 - Kubernetes: kubectl, Helm, and k9s
 - Terminal and system tools: atuin, dust, duf, procs, sd, rlwrap, btop, fastfetch, tmux, and bbrew
 - Networking: nmap
 - Media and OCR: FFmpeg, ImageMagick, yt-dlp, and Tesseract
 
-The language installer adds rustup and juliaup, then installs cargo-watch, bacon, cargo-nextest, and cargo-update for every workstation.
+The language installer adds rustup, configures Homebrew-managed Juliaup with the current Julia release, then installs cargo-watch, bacon, cargo-nextest, and cargo-update for every workstation.
 
 The AI module installs or updates Codex CLI, Claude Code, Google's Antigravity CLI (`agy`), and Devin CLI. Each tool still requires its own authentication after installation. Devin authentication is deliberately deferred until you run `devin`. Antigravity is installed with Google's official `https://antigravity.google/cli/install.sh` bootstrapper.
 

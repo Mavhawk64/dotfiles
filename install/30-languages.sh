@@ -11,20 +11,16 @@ else
   sh "$rustup_installer" -y --no-modify-path
 fi
 
-if command -v juliaup >/dev/null 2>&1; then
-  juliaup self update
-  juliaup update
-else
-  curl --proto '=https' --tlsv1.2 --fail --silent --show-error \
-    https://install.julialang.org | sh -s -- --yes
-fi
-
-for command_name in uv node go; do
+for command_name in uv node go juliaup; do
   command -v "$command_name" >/dev/null 2>&1 || {
     echo "$command_name was not installed by Homebrew." >&2
     exit 1
   }
 done
+
+juliaup add release
+juliaup default release
+juliaup update
 
 # shellcheck disable=SC1091
 [[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
