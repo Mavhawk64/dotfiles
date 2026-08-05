@@ -33,8 +33,16 @@ case "$DOTFILES_DISTRO" in
       "${common[@]}" openssh-clients xz gcc gcc-c++
     ;;
   opensuse-tumbleweed)
+    opensuse_packages=()
+    for package in "${common[@]}"; do
+      # Tumbleweed may provide this command through busybox-gzip, which
+      # conflicts with the separate GNU gzip package.
+      if [[ "$package" != gzip ]] || ! command -v gzip >/dev/null 2>&1; then
+        opensuse_packages+=("$package")
+      fi
+    done
     sudo zypper --non-interactive refresh
     sudo zypper --non-interactive install \
-      "${common[@]}" openssh xz gcc gcc-c++
+      "${opensuse_packages[@]}" openssh xz gcc gcc-c++
     ;;
 esac
