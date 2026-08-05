@@ -64,4 +64,12 @@ else
 fi
 devin_installer="$(mktemp)"
 curl --fail --silent --show-error --location https://cli.devin.ai/install.sh --output "$devin_installer"
+# Devin's official installer ends by launching interactive setup. Bootstrap
+# installs the binary only; authentication is deferred until `devin` is run.
+devin_setup_line='"$VERSION_DIR/bin/$COMPILED_BIN_NAME" setup'
+if [[ "$(tail -n 1 "$devin_installer")" != "$devin_setup_line" ]]; then
+  echo "Devin installer format changed; refusing to remove an unverified command." >&2
+  exit 1
+fi
+sed -i '$d' "$devin_installer"
 bash "$devin_installer"

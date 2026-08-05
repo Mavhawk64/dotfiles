@@ -40,7 +40,7 @@ Native package managers install the compiler toolchain and baseline utilities ne
 
 The language installer adds rustup and juliaup, then installs cargo-watch, bacon, cargo-nextest, and cargo-update for every workstation.
 
-The AI module installs or updates Codex CLI, Claude Code, Google's Antigravity CLI (`agy`), and Devin CLI. Each tool still requires its own authentication after installation. Antigravity is installed with Google's official `https://antigravity.google/cli/install.sh` bootstrapper.
+The AI module installs or updates Codex CLI, Claude Code, Google's Antigravity CLI (`agy`), and Devin CLI. Each tool still requires its own authentication after installation. Devin authentication is deliberately deferred until you run `devin`. Antigravity is installed with Google's official `https://antigravity.google/cli/install.sh` bootstrapper.
 
 ## Zsh and local overrides
 
