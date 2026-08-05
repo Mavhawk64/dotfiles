@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -Eeuo pipefail
 
 if [[ ! -r /etc/os-release ]]; then
   echo "Cannot detect Linux distribution: /etc/os-release is missing." >&2
