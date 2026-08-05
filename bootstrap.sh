@@ -1,183 +1,65 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export DOTFILES_DIR="$repo_dir"
+
 if [[ ${EUID:-$(id -u)} -eq 0 ]]; then
   echo "Run as your normal user, not root." >&2
   exit 1
 fi
 
-SUDO=()
-if command -v sudo >/dev/null 2>&1; then
-  SUDO=(sudo)
-fi
+run_ssh=false
+ssh_args=()
+while (( $# > 0 )); do
+  case "$1" in
+    --with-ssh) run_ssh=true ;;
+    --ssh-key)
+      [[ $# -ge 2 ]] || { echo "--ssh-key requires a path" >&2; exit 2; }
+      run_ssh=true
+      ssh_args=(--github-key "$2")
+      shift
+      ;;
+    -h|--help)
+      echo "Usage: ./bootstrap.sh [--with-ssh] [--ssh-key PATH]"
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      echo "Usage: ./bootstrap.sh [--with-ssh] [--ssh-key PATH]" >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
 
-if [[ ! -r /etc/os-release ]]; then
-  echo "Cannot detect Linux distribution: /etc/os-release is missing." >&2
-  exit 1
-fi
+source "$repo_dir/scripts/detect-distro.sh"
 
-. /etc/os-release
+steps=(
+  00-packages.sh
+  10-brew.sh
+  30-languages.sh
+  20-ai.sh
+  40-kubernetes.sh
+  50-devtools.sh
+  70-dotfiles.sh
+  99-finish.sh
+)
 
-case "${ID:-}" in
-  debian|ubuntu|kali)
-    "${SUDO[@]}" apt-get update
-    "${SUDO[@]}" apt-get install -y \
-      zsh \
-      git \
-      curl \
-      ca-certificates \
-      neovim \
-      ripgrep \
-      fd-find \
-      fzf \
-      jq \
-      unzip
-    ;;
-
-  arch)
-    "${SUDO[@]}" pacman -Syu --needed --noconfirm \
-      zsh \
-      git \
-      curl \
-      ca-certificates \
-      neovim \
-      ripgrep \
-      fd \
-      fzf \
-      jq \
-      unzip
-    ;;
-
- fedora)
-  "${SUDO[@]}" dnf install -y \
-    zsh \
-    git \
-    curl \
-    ca-certificates \
-    neovim \
-    ripgrep \
-    fd-find \
-    fzf \
-    jq \
-    unzip
-  ;;
-
-  almalinux|rhel|centos)
-    "${SUDO[@]}" dnf install -y \
-      zsh \
-      git \
-      curl \
-      ca-certificates \
-      neovim \
-      ripgrep \
-      fd-find \
-      fzf \
-      jq \
-      unzip
-    ;;
-
-  opensuse*|sles)
-    "${SUDO[@]}" zypper --non-interactive install \
-      zsh \
-      git \
-      curl \
-      ca-certificates \
-      neovim \
-      ripgrep \
-      fd \
-      fzf \
-      jq \
-      unzip
-    ;;
-
-  *)
-    echo "Unsupported distro: ${ID:-unknown}" >&2
-    exit 1
-    ;;
-esac
-
-clone_or_update() {
-  local repository_url="$1"
-  local destination="$2"
-
-  if [[ -d "$destination/.git" ]]; then
-    git -C "$destination" pull --ff-only
-  else
-    git clone --depth=1 "$repository_url" "$destination"
+for step in "${steps[@]}"; do
+  printf '\n==> Running %s\n' "$step"
+  "$repo_dir/install/$step"
+  if [[ "$step" == 10-brew.sh ]] && ! command -v brew >/dev/null 2>&1; then
+    for brew_path in /home/linuxbrew/.linuxbrew/bin/brew "$HOME/.linuxbrew/bin/brew"; do
+      if [[ -x "$brew_path" ]]; then
+        eval "$("$brew_path" shellenv)"
+        break
+      fi
+    done
   fi
-}
+done
 
-backup_link() {
-  local source_path="$1"
-  local target_path="$2"
-
-  mkdir -p "$(dirname "$target_path")"
-
-  if [[ -e "$target_path" && ! -L "$target_path" ]]; then
-    mv "$target_path" \
-      "$target_path.backup.$(date +%Y%m%d-%H%M%S)"
-  else
-    rm -f "$target_path"
-  fi
-
-  ln -s "$source_path" "$target_path"
-}
-
-clone_or_update \
-  https://github.com/ohmyzsh/ohmyzsh.git \
-  "$HOME/.oh-my-zsh"
-
-clone_or_update \
-  https://github.com/romkatv/powerlevel10k.git \
-  "$HOME/.oh-my-zsh/custom/themes/powerlevel10k"
-
-clone_or_update \
-  https://github.com/zsh-users/zsh-autosuggestions \
-  "$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
-
-clone_or_update \
-  https://github.com/zsh-users/zsh-syntax-highlighting.git \
-  "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
-
-repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-
-mkdir -p "$HOME/.config/zsh"
-
-backup_link \
-  "$repo_dir/git/.gitconfig" \
-  "$HOME/.gitconfig"
-
-backup_link \
-  "$repo_dir/zsh/.zshrc" \
-  "$HOME/.zshrc"
-
-backup_link \
-  "$repo_dir/zsh/.p10k.zsh" \
-  "$HOME/.p10k.zsh"
-
-backup_link \
-  "$repo_dir/zsh/distro.zsh" \
-  "$HOME/.config/zsh/distro.zsh"
-
-backup_link \
-  "$repo_dir/zsh/aliases.zsh" \
-  "$HOME/.config/zsh/aliases.zsh"
-
-if [[ ! -e "$HOME/.config/zsh/local.zsh" ]]; then
-  cp \
-    "$repo_dir/zsh/local.zsh.example" \
-    "$HOME/.config/zsh/local.zsh"
+if [[ "$run_ssh" == true ]]; then
+  printf '\n==> Running optional SSH setup\n'
+  "$repo_dir/install/60-ssh.sh" "${ssh_args[@]}"
 fi
-
-zsh_path="$(command -v zsh)"
-current_login_shell="$(
-  getent passwd "$USER" | cut -d: -f7
-)"
-
-if [[ "$current_login_shell" != "$zsh_path" ]]; then
-  chsh -s "$zsh_path" || true
-fi
-
-echo "Installed."
-echo "Run: exec zsh"
-echo "If the login shell changed, terminate and reopen the WSL distro."
