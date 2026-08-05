@@ -1,8 +1,30 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-zsh_path="$(command -v zsh)"
-current_login_shell="$(getent passwd "$USER" | cut -d: -f7)"
+select_registered_zsh() {
+  local detected_path shell_path
+  detected_path="$(command -v zsh)"
+
+  if [[ -r /etc/shells ]] && grep -Fxq "$detected_path" /etc/shells; then
+    printf '%s\n' "$detected_path"
+    return
+  fi
+
+  if [[ -r /etc/shells ]]; then
+    while IFS= read -r shell_path; do
+      if [[ "$shell_path" == */zsh && -x "$shell_path" ]]; then
+        printf '%s\n' "$shell_path"
+        return
+      fi
+    done < /etc/shells
+  fi
+
+  printf '%s\n' "$detected_path"
+}
+
+current_user="${USER:-$(id -un)}"
+zsh_path="$(select_registered_zsh)"
+current_login_shell="$(getent passwd "$current_user" | cut -d: -f7)"
 login_shell_changed=false
 
 if [[ "$current_login_shell" != "$zsh_path" ]]; then
