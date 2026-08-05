@@ -29,5 +29,5 @@ done
 if [[ "${INSTALL_CARGO_TOOLS:-0}" == 1 ]]; then
   # shellcheck disable=SC1091
   [[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
-  cargo install --locked cargo-watch bacon cargo-nextest
+  cargo install --locked cargo-watch bacon cargo-nextest cargo-update
 fi

@@ -51,7 +51,11 @@ if command -v cargo-install-update >/dev/null 2>&1; then
   run_update "Cargo tools" cargo install-update --all
 fi
 
-command -v uv >/dev/null 2>&1 && run_update uv uv self update
+if command -v uv >/dev/null 2>&1; then
+  if ! command -v brew >/dev/null 2>&1 || ! brew list --formula uv >/dev/null 2>&1; then
+    run_update uv uv self update
+  fi
+fi
 command -v npm >/dev/null 2>&1 && run_update "global npm packages" npm update --global
 command -v claude >/dev/null 2>&1 && run_update "Claude Code" claude update
 command -v gh >/dev/null 2>&1 && run_update "GitHub CLI extensions" gh extension upgrade --all

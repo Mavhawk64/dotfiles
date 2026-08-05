@@ -28,5 +28,6 @@ brew "tmux"
 
 brew "shellcheck"
 brew "yamllint"
-brew "terraform"
+tap "hashicorp/tap"
+brew "hashicorp/tap/terraform"
 brew "ansible"

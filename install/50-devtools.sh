@@ -12,7 +12,16 @@ if (( ${#missing[@]} > 0 )); then
     echo "Homebrew is required to install: ${missing[*]}" >&2
     exit 1
   }
-  brew install "${missing[@]}"
+  brew_packages=()
+  for tool in "${missing[@]}"; do
+    if [[ "$tool" == terraform ]]; then
+      brew tap hashicorp/tap
+      brew install hashicorp/tap/terraform
+    else
+      brew_packages+=("$tool")
+    fi
+  done
+  (( ${#brew_packages[@]} == 0 )) || brew install "${brew_packages[@]}"
 else
   echo "Developer tools are installed."
 fi

@@ -38,7 +38,7 @@ Native package managers install the compiler toolchain and baseline utilities ne
 - Kubernetes: kubectl, Helm, and k9s
 - System tools: btop, fastfetch, and tmux
 
-The language installer adds rustup and juliaup. Set `INSTALL_CARGO_TOOLS=1` when bootstrapping to also install cargo-watch, bacon, and cargo-nextest:
+The language installer adds rustup and juliaup. Set `INSTALL_CARGO_TOOLS=1` when bootstrapping to also install cargo-watch, bacon, cargo-nextest, and cargo-update:
 
 ```bash
 INSTALL_CARGO_TOOLS=1 ./bootstrap.sh

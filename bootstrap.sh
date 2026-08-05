@@ -43,7 +43,6 @@ steps=(
   40-kubernetes.sh
   50-devtools.sh
   70-dotfiles.sh
-  99-finish.sh
 )
 
 for step in "${steps[@]}"; do
@@ -63,3 +62,6 @@ if [[ "$run_ssh" == true ]]; then
   printf '\n==> Running optional SSH setup\n'
   "$repo_dir/install/60-ssh.sh" "${ssh_args[@]}"
 fi
+
+printf '\n==> Running 99-finish.sh\n'
+"$repo_dir/install/99-finish.sh"
