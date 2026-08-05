@@ -46,14 +46,14 @@ case "$distro_id" in
     DISTRO_LABEL=''
     DISTRO_ICON=''
     DISTRO_P10K_BG=2
-    DISTRO_P10K_FG=0
+    DISTRO_P10K_FG=15
     ;;
 
   opensuse-tumbleweed|opensuse*)
     DISTRO_LABEL=''
     DISTRO_ICON=''
     DISTRO_P10K_BG=2
-    DISTRO_P10K_FG=0
+    DISTRO_P10K_FG=15
     ;;
 
   *)
