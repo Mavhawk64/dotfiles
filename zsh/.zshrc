@@ -26,3 +26,7 @@ source "$ZSH/oh-my-zsh.sh"
 [[ -r "$HOME/.config/zsh/aliases.zsh" ]] && source "$HOME/.config/zsh/aliases.zsh"
 [[ -r "$HOME/.config/zsh/local.zsh" ]] && source "$HOME/.config/zsh/local.zsh"
 [[ -r "$HOME/.p10k.zsh" ]] && source "$HOME/.p10k.zsh"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/maverick/.local/bin:$PATH"
