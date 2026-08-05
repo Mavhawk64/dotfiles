@@ -1,17 +1,95 @@
-# Maverick's cross-distro WSL dotfiles
+# Maverick Dotfiles 2.0
 
-Portable Oh My Zsh + Powerlevel10k configuration for Debian, Ubuntu, Kali, Arch, Fedora, AlmaLinux, and openSUSE Tumbleweed.
+A repeatable Linux workstation bootstrap for WSL. It installs native build dependencies, Homebrew packages, language tooling, AI CLIs, Kubernetes tools, Git configuration, and the existing Oh My Zsh + Powerlevel10k environment.
 
-## Current Arch setup
-Run `scripts/setup-arch-user.sh maverick` as root. Then exit and run `wsl --terminate archlinux` in PowerShell.
+## Supported distributions
 
-## Install
-Place the repository at `~/dotfiles`, then run:
+- Debian (primary)
+- Ubuntu
+- Kali Linux
+- Arch Linux
+- Fedora
+- AlmaLinux 10
+- openSUSE Tumbleweed
+
+## Installation
+
+Run the bootstrap as your normal user, not root:
 
 ```bash
+git clone git@github.com:Mavhawk64/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./bootstrap.sh
 exec zsh
 ```
 
-Machine-specific paths belong in `~/.config/zsh/local.zsh`. The prompt uses a custom Powerlevel10k distro segment. Configure Windows Terminal with a Nerd Font such as MesloLGS NF.
+The scripts are safe to rerun. Existing managed files are backed up before the first symlink is created, and already-correct symlinks are left alone. If `chsh` changes the login shell, terminate the WSL distribution from PowerShell and reopen it.
+
+For a new Arch WSL instance that does not yet have a normal sudo-enabled user, run `scripts/setup-arch-user.sh maverick` as root first.
+
+## What gets installed
+
+Native package managers install the compiler toolchain and baseline utilities needed to bootstrap the machine. Most user-facing tools live in the [`Brewfile`](Brewfile), including:
+
+- Utilities: bat, eza, fd, ripgrep, fzf, zoxide, tree, jq, and yq
+- Git: GitHub CLI and lazygit
+- Development: just, uv, shellcheck, yamllint, Terraform, and Ansible
+- Languages: Go and Node.js
+- Kubernetes: kubectl, Helm, and k9s
+- System tools: btop, fastfetch, and tmux
+
+The language installer adds rustup and juliaup. Set `INSTALL_CARGO_TOOLS=1` when bootstrapping to also install cargo-watch, bacon, and cargo-nextest:
+
+```bash
+INSTALL_CARGO_TOOLS=1 ./bootstrap.sh
+```
+
+The AI module installs or updates Codex CLI, Claude Code, Gemini CLI, and Devin CLI. Each tool still requires its own authentication after installation.
+
+## Zsh and local overrides
+
+The existing prompt behavior is preserved: Debian has no distro badge, while Arch, Ubuntu, Fedora, Kali, AlmaLinux, and openSUSE show an icon-only Nerd Font badge. Configure Windows Terminal with a Nerd Font such as MesloLGS NF.
+
+Machine-specific shell settings belong in `~/.config/zsh/local.zsh`. Bootstrap creates it from `zsh/local.zsh.example` once and never overwrites it.
+
+The repository manages `~/.gitconfig`. Put per-machine Git settings in `~/.gitconfig.local`; the managed config includes that file automatically.
+
+## Optional SSH setup
+
+SSH setup never runs unless explicitly requested. To create `~/.ssh/config` with a GitHub host entry:
+
+```bash
+./bootstrap.sh --with-ssh
+```
+
+To also copy a private key and its adjacent `.pub` file:
+
+```bash
+./bootstrap.sh --ssh-key /mnt/c/path/to/id_ed25519
+```
+
+The source key is copied to `~/.ssh/id_ed25519` with restrictive permissions. Review the source path carefully before running this command.
+
+## Updating one distribution
+
+Run:
+
+```bash
+~/dotfiles/scripts/update-all.sh
+```
+
+The updater detects the distribution and only invokes update mechanisms that are installed. It covers native packages, Homebrew, rustup, supported Cargo updates, uv, global npm packages, GitHub CLI extensions, and juliaup. A missing optional tool is skipped; an actual update failure is reported after the remaining update mechanisms run.
+
+## Updating every WSL distribution
+
+From PowerShell:
+
+```powershell
+& "$HOME\dotfiles\scripts\bootstrap-all.ps1"
+```
+
+The PowerShell script enumerates WSL distributions, runs `~/dotfiles/scripts/update-all.sh` inside each, and prints success or failure per distribution. The repository must be cloned at `~/dotfiles` inside each distribution.
+
+## Repository structure
+
+`bootstrap.sh` is intentionally a small orchestrator. Distribution detection lives in `scripts/detect-distro.sh`; installation stages live in `install/`; cross-machine updates live in `scripts/`; and tracked Git and Zsh configuration remain in their respective directories.
