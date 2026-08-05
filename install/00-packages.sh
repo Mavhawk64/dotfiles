@@ -10,7 +10,7 @@ if ! command -v sudo >/dev/null 2>&1; then
   exit 1
 fi
 
-common=(git curl wget zsh ca-certificates unzip zip tar gzip bzip2 make cmake pkg-config)
+common=(git curl wget zsh ca-certificates unzip zip tar gzip bzip2 gawk make cmake pkg-config)
 
 case "$DOTFILES_DISTRO" in
   debian|ubuntu|kali)
