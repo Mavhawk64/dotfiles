@@ -38,11 +38,7 @@ Native package managers install the compiler toolchain and baseline utilities ne
 - Kubernetes: kubectl, Helm, and k9s
 - System tools: btop, fastfetch, and tmux
 
-The language installer adds rustup and juliaup. Set `INSTALL_CARGO_TOOLS=1` when bootstrapping to also install cargo-watch, bacon, cargo-nextest, and cargo-update:
-
-```bash
-INSTALL_CARGO_TOOLS=1 ./bootstrap.sh
-```
+The language installer adds rustup and juliaup, then installs cargo-watch, bacon, cargo-nextest, and cargo-update for every workstation.
 
 The AI module installs or updates Codex CLI, Claude Code, Google's Antigravity CLI (`agy`), and Devin CLI. Each tool still requires its own authentication after installation. Antigravity is installed with Google's official `https://antigravity.google/cli/install.sh` bootstrapper.
 
