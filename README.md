@@ -34,7 +34,7 @@ Native package managers install the compiler toolchain and baseline utilities ne
 - Utilities: bat, eza, fd, ripgrep, fzf, zoxide, tree, jq, and yq
 - Git: GitHub CLI and lazygit
 - Development: just, uv, shellcheck, yamllint, Terraform, and Ansible
-- Languages: Go and Node.js
+- Languages: Go, Node.js, Python 3.14, and Python 3.12, including Tkinter for both Python versions
 - Kubernetes: kubectl, Helm, and k9s
 - System tools: btop, fastfetch, and tmux
 
