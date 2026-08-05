@@ -41,8 +41,10 @@ fi
 
 # Terraform is distributed through HashiCorp's official external tap. Recent
 # Homebrew releases require explicit trust before loading its formula.
+echo "Preparing the official HashiCorp Terraform formula..."
 brew tap hashicorp/tap
-if brew help trust >/dev/null 2>&1; then
+if brew commands | grep -Fxq trust; then
   brew trust --formula hashicorp/tap/terraform
 fi
+echo "Installing Brewfile packages..."
 brew bundle --file="$repo_dir/Brewfile"
