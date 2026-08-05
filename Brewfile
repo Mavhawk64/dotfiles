@@ -17,6 +17,10 @@ brew "neovim"
 
 brew "go"
 brew "node"
+brew "python@3.14"
+brew "python-tk@3.14"
+brew "python@3.12"
+brew "python-tk@3.12"
 
 brew "kubectl"
 brew "helm"
