@@ -16,21 +16,21 @@ case "$DOTFILES_DISTRO" in
   debian|ubuntu|kali)
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
-      "${common[@]}" openssh-client xz-utils gcc g++ build-essential
+      "${common[@]}" openssh-client xz-utils gcc g++ build-essential libssl-dev
     ;;
   arch)
     sudo pacman -Syu --needed --noconfirm \
-      "${common[@]}" openssh xz gcc
+      "${common[@]}" openssh xz gcc openssl
     ;;
   fedora)
     sudo dnf install -y \
-      "${common[@]}" openssh-clients xz gcc gcc-c++
+      "${common[@]}" openssh-clients xz gcc gcc-c++ openssl-devel
     ;;
   almalinux)
     sudo dnf install -y epel-release
     sudo dnf makecache --refresh
     sudo dnf install -y \
-      "${common[@]}" openssh-clients xz gcc gcc-c++
+      "${common[@]}" openssh-clients xz gcc gcc-c++ openssl-devel
     ;;
   opensuse-tumbleweed)
     opensuse_packages=()
@@ -43,6 +43,6 @@ case "$DOTFILES_DISTRO" in
     done
     sudo zypper --non-interactive refresh
     sudo zypper --non-interactive install \
-      "${opensuse_packages[@]}" openssh xz gcc gcc-c++
+      "${opensuse_packages[@]}" openssh xz gcc gcc-c++ libopenssl-devel
     ;;
 esac
