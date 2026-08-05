@@ -2,15 +2,17 @@
 set -Eeuo pipefail
 
 claude_installer=""
+antigravity_installer=""
 devin_installer=""
 cleanup() {
   [[ -z "$claude_installer" ]] || rm -f "$claude_installer"
+  [[ -z "$antigravity_installer" ]] || rm -f "$antigravity_installer"
   [[ -z "$devin_installer" ]] || rm -f "$devin_installer"
 }
 trap cleanup EXIT
 
 if ! command -v npm >/dev/null 2>&1; then
-  echo "npm is required for the Codex and Gemini CLIs." >&2
+  echo "npm is required for the Codex CLI." >&2
   exit 1
 fi
 
@@ -25,7 +27,21 @@ install_or_update_npm_cli() {
 }
 
 install_or_update_npm_cli codex @openai/codex
-install_or_update_npm_cli gemini @google/gemini-cli
+
+agy_command="$(command -v agy || true)"
+if [[ -z "$agy_command" && -x "$HOME/.local/bin/agy" ]]; then
+  agy_command="$HOME/.local/bin/agy"
+fi
+if [[ -n "$agy_command" ]]; then
+  echo "Updating Antigravity CLI..."
+  "$agy_command" update
+else
+  echo "Installing Antigravity CLI..."
+  antigravity_installer="$(mktemp)"
+  curl --fail --silent --show-error --location \
+    https://antigravity.google/cli/install.sh --output "$antigravity_installer"
+  bash "$antigravity_installer"
+fi
 
 if command -v claude >/dev/null 2>&1; then
   echo "Updating claude..."

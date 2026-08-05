@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export DOTFILES_DIR="$repo_dir"
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 
 if [[ ${EUID:-$(id -u)} -eq 0 ]]; then
   echo "Run as your normal user, not root." >&2

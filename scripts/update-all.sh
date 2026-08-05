@@ -2,6 +2,7 @@
 set -Eeuo pipefail
 
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.cargo/bin:$HOME/.juliaup/bin:$PATH"
 # shellcheck source=detect-distro.sh
 source "$repo_dir/scripts/detect-distro.sh"
 
@@ -57,6 +58,7 @@ if command -v uv >/dev/null 2>&1; then
   fi
 fi
 command -v npm >/dev/null 2>&1 && run_update "global npm packages" npm update --global
+command -v agy >/dev/null 2>&1 && run_update "Antigravity CLI" agy update
 command -v claude >/dev/null 2>&1 && run_update "Claude Code" claude update
 command -v gh >/dev/null 2>&1 && run_update "GitHub CLI extensions" gh extension upgrade --all
 command -v juliaup >/dev/null 2>&1 && run_update Julia juliaup update
