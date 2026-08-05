@@ -10,10 +10,33 @@ brew "yq"
 
 brew "gh"
 brew "lazygit"
+brew "git-lfs"
+brew "git-delta"
+brew "tig"
 
 brew "just"
 brew "uv"
 brew "neovim"
+brew "ninja"
+brew "direnv"
+brew "hyperfine"
+brew "tokei"
+
+brew "atuin"
+brew "dust"
+brew "duf"
+brew "procs"
+brew "sd"
+brew "rlwrap"
+
+brew "nmap"
+
+brew "ffmpeg"
+brew "imagemagick"
+brew "yt-dlp"
+brew "tesseract"
+
+brew "bbrew"
 
 brew "go"
 brew "node"

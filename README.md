@@ -32,11 +32,13 @@ For a new Arch WSL instance that does not yet have a normal sudo-enabled user, r
 Native package managers install the compiler toolchain and baseline utilities needed to bootstrap the machine. Most user-facing tools live in the [`Brewfile`](Brewfile), including:
 
 - Utilities: bat, eza, fd, ripgrep, fzf, zoxide, tree, jq, and yq
-- Git: GitHub CLI and lazygit
-- Development: just, uv, shellcheck, yamllint, Terraform, and Ansible
+- Git: GitHub CLI, lazygit, Git LFS, delta, and tig
+- Development: just, uv, Ninja, direnv, hyperfine, tokei, shellcheck, yamllint, Terraform, and Ansible
 - Languages: Go, Node.js, Python 3.14, and Python 3.12, including Tkinter for both Python versions
 - Kubernetes: kubectl, Helm, and k9s
-- System tools: btop, fastfetch, and tmux
+- Terminal and system tools: atuin, dust, duf, procs, sd, rlwrap, btop, fastfetch, tmux, and bbrew
+- Networking: nmap
+- Media and OCR: FFmpeg, ImageMagick, yt-dlp, and Tesseract
 
 The language installer adds rustup and juliaup, then installs cargo-watch, bacon, cargo-nextest, and cargo-update for every workstation.
 
