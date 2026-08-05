@@ -48,7 +48,21 @@ case "${ID:-}" in
       unzip
     ;;
 
-  fedora|almalinux|rhel|centos)
+ fedora)
+  "${SUDO[@]}" dnf install -y \
+    zsh \
+    git \
+    curl \
+    ca-certificates \
+    neovim \
+    ripgrep \
+    fd-find \
+    fzf \
+    jq \
+    unzip
+  ;;
+
+  almalinux|rhel|centos)
     "${SUDO[@]}" dnf install -y \
       zsh \
       git \
