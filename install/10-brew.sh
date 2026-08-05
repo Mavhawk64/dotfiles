@@ -30,4 +30,10 @@ if ! command -v brew >/dev/null 2>&1; then
   exit 1
 fi
 
+# Terraform is distributed through HashiCorp's official external tap. Recent
+# Homebrew releases require explicit trust before loading its formula.
+brew tap hashicorp/tap
+if brew help trust >/dev/null 2>&1; then
+  brew trust --formula hashicorp/tap/terraform
+fi
 brew bundle --file="$repo_dir/Brewfile"

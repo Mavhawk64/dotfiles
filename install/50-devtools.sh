@@ -16,6 +16,9 @@ if (( ${#missing[@]} > 0 )); then
   for tool in "${missing[@]}"; do
     if [[ "$tool" == terraform ]]; then
       brew tap hashicorp/tap
+      if brew help trust >/dev/null 2>&1; then
+        brew trust --formula hashicorp/tap/terraform
+      fi
       brew install hashicorp/tap/terraform
     else
       brew_packages+=("$tool")
