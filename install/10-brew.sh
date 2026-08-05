@@ -20,6 +20,15 @@ load_brew
 if command -v brew >/dev/null 2>&1; then
   brew update
 else
+  if [[ "$(uname -s)" == Linux ]]; then
+    if ! command -v sudo >/dev/null 2>&1; then
+      echo "sudo is required to prepare the standard Linuxbrew prefix." >&2
+      exit 1
+    fi
+    [[ -d /home/linuxbrew ]] || sudo install -d -m 0755 /home/linuxbrew
+    sudo install -d -m 0755 -o "$(id -un)" -g "$(id -gn)" \
+      /home/linuxbrew/.linuxbrew
+  fi
   NONINTERACTIVE=1 /bin/bash -c \
     "$(curl --fail --silent --show-error --location https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   load_brew
