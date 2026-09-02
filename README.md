@@ -1,6 +1,6 @@
 # Maverick Dotfiles 2.0
 
-A repeatable Linux workstation bootstrap for WSL. It installs native build dependencies, Homebrew packages, language tooling, AI CLIs, Kubernetes tools, Git configuration, and the existing Oh My Zsh + Powerlevel10k environment.
+A repeatable workstation bootstrap for Linux/WSL and macOS. It installs native build dependencies where needed, Homebrew packages, language tooling, AI CLIs, Kubernetes tools, Git configuration, and the existing Oh My Zsh + Powerlevel10k environment.
 
 ## Supported distributions
 
@@ -11,6 +11,7 @@ A repeatable Linux workstation bootstrap for WSL. It installs native build depen
 - Fedora
 - AlmaLinux 10
 - openSUSE Tumbleweed
+- macOS
 
 ## Installation
 
@@ -26,6 +27,20 @@ exec zsh
 The scripts are safe to rerun. Existing managed files are backed up before the first symlink is created, and already-correct symlinks are left alone. If `chsh` changes the login shell, terminate the WSL distribution from PowerShell and reopen it.
 
 For a new Arch WSL instance that does not yet have a normal sudo-enabled user, run `scripts/setup-arch-user.sh maverick` as root first.
+
+### macOS
+
+Install Apple's Command Line Tools first if they are not already present, then run the bootstrap as your normal user:
+
+```bash
+xcode-select --install
+git clone git@github.com:Mavhawk64/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./bootstrap.sh
+exec zsh
+```
+
+On macOS, bootstrap skips the Linux native-package stage. It installs Homebrew when needed (using the standard `/opt/homebrew` or `/usr/local` location) and installs packages from the existing [`Brewfile`](Brewfile). The scripts are safe to rerun; Homebrew Bundle reconciles the declared packages without maintaining a second macOS package list.
 
 ## What gets installed
 
@@ -51,6 +66,14 @@ The existing prompt behavior is preserved: Debian has no distro badge, while Arc
 Machine-specific shell settings belong in `~/.config/zsh/local.zsh`. Bootstrap creates it from `zsh/local.zsh.example` once and never overwrites it.
 
 The repository manages `~/.gitconfig`. Put per-machine Git settings in `~/.gitconfig.local`; the managed config includes that file automatically.
+
+To keep a machine's existing Zsh and Oh My Zsh setup completely untouched while still running the rest of the bootstrap, use:
+
+```bash
+./bootstrap.sh --preserve-zsh
+```
+
+This still installs packages and manages `~/.gitconfig`, but it does not clone or update Oh My Zsh and does not create, replace, or back up any Zsh configuration files.
 
 ## Optional SSH setup
 

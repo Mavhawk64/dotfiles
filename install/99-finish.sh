@@ -24,7 +24,11 @@ select_registered_zsh() {
 
 current_user="${USER:-$(id -un)}"
 zsh_path="$(select_registered_zsh)"
-current_login_shell="$(getent passwd "$current_user" | cut -d: -f7)"
+if [[ "$(uname -s)" == Darwin ]]; then
+  current_login_shell="$(dscl . -read "/Users/$current_user" UserShell 2>/dev/null | awk '{print $2}')"
+else
+  current_login_shell="$(getent passwd "$current_user" | cut -d: -f7)"
+fi
 login_shell_changed=false
 
 if [[ "$current_login_shell" != "$zsh_path" ]]; then
@@ -37,6 +41,6 @@ fi
 
 printf '\nBootstrap complete.\n'
 echo "Run: exec zsh"
-if [[ "$login_shell_changed" == true ]]; then
+if [[ "$login_shell_changed" == true && "$(uname -s)" == Linux ]]; then
   echo "The login shell changed. Terminate this WSL distro and reopen it."
 fi

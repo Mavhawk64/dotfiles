@@ -5,6 +5,11 @@ repo_dir="${DOTFILES_DIR:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 # shellcheck source=../scripts/detect-distro.sh
 source "$repo_dir/scripts/detect-distro.sh"
 
+if [[ "$DOTFILES_OS" == macos ]]; then
+  echo "Native package setup is not needed on macOS; packages are managed by Homebrew."
+  exit 0
+fi
+
 if ! command -v sudo >/dev/null 2>&1; then
   echo "sudo is required to install native packages." >&2
   exit 1

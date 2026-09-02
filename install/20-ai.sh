@@ -4,10 +4,12 @@ set -Eeuo pipefail
 claude_installer=""
 antigravity_installer=""
 devin_installer=""
+devin_installer_without_setup=""
 cleanup() {
   [[ -z "$claude_installer" ]] || rm -f "$claude_installer"
   [[ -z "$antigravity_installer" ]] || rm -f "$antigravity_installer"
   [[ -z "$devin_installer" ]] || rm -f "$devin_installer"
+  [[ -z "$devin_installer_without_setup" ]] || rm -f "$devin_installer_without_setup"
 }
 trap cleanup EXIT
 
@@ -15,13 +17,12 @@ repo_dir="${DOTFILES_DIR:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 # shellcheck source=../scripts/configure-node-ca.sh
 source "$repo_dir/scripts/configure-node-ca.sh"
 
-if ! command -v npm >/dev/null 2>&1; then
-  echo "npm is required for the Codex CLI." >&2
-  exit 1
-fi
-
 install_or_update_npm_cli() {
   local command_name="$1" package_name="$2"
+  if ! command -v npm >/dev/null 2>&1; then
+    echo "npm is required to install $command_name." >&2
+    return 1
+  fi
   if command -v "$command_name" >/dev/null 2>&1; then
     echo "Updating $command_name..."
   else
@@ -30,7 +31,12 @@ install_or_update_npm_cli() {
   npm install --global "${package_name}@latest"
 }
 
-install_or_update_npm_cli codex @openai/codex
+if command -v brew >/dev/null 2>&1 && brew list --cask codex >/dev/null 2>&1; then
+  echo "Updating Homebrew-managed codex..."
+  brew upgrade --cask codex
+else
+  install_or_update_npm_cli codex @openai/codex
+fi
 
 agy_command="$(command -v agy || true)"
 if [[ -z "$agy_command" && -x "$HOME/.local/bin/agy" ]]; then
@@ -66,10 +72,14 @@ devin_installer="$(mktemp)"
 curl --fail --silent --show-error --location https://cli.devin.ai/install.sh --output "$devin_installer"
 # Devin's official installer ends by launching interactive setup. Bootstrap
 # installs the binary only; authentication is deferred until `devin` is run.
+# shellcheck disable=SC2016 # This must match the installer's literal shell expression.
 devin_setup_line='"$VERSION_DIR/bin/$COMPILED_BIN_NAME" setup'
 if [[ "$(tail -n 1 "$devin_installer")" != "$devin_setup_line" ]]; then
   echo "Devin installer format changed; refusing to remove an unverified command." >&2
   exit 1
 fi
-sed -i '$d' "$devin_installer"
+devin_installer_without_setup="$(mktemp)"
+sed '$d' "$devin_installer" > "$devin_installer_without_setup"
+mv "$devin_installer_without_setup" "$devin_installer"
+devin_installer_without_setup=""
 bash "$devin_installer"

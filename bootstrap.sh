@@ -11,10 +11,12 @@ if [[ ${EUID:-$(id -u)} -eq 0 ]]; then
 fi
 
 run_ssh=false
+preserve_zsh=false
 ssh_args=()
 while (( $# > 0 )); do
   case "$1" in
     --with-ssh) run_ssh=true ;;
+    --preserve-zsh) preserve_zsh=true ;;
     --ssh-key)
       [[ $# -ge 2 ]] || { echo "--ssh-key requires a path" >&2; exit 2; }
       run_ssh=true
@@ -22,12 +24,12 @@ while (( $# > 0 )); do
       shift
       ;;
     -h|--help)
-      echo "Usage: ./bootstrap.sh [--with-ssh] [--ssh-key PATH]"
+      echo "Usage: ./bootstrap.sh [--preserve-zsh] [--with-ssh] [--ssh-key PATH]"
       exit 0
       ;;
     *)
       echo "Unknown option: $1" >&2
-      echo "Usage: ./bootstrap.sh [--with-ssh] [--ssh-key PATH]" >&2
+      echo "Usage: ./bootstrap.sh [--preserve-zsh] [--with-ssh] [--ssh-key PATH]" >&2
       exit 2
       ;;
   esac
@@ -48,9 +50,17 @@ steps=(
 
 for step in "${steps[@]}"; do
   printf '\n==> Running %s\n' "$step"
-  "$repo_dir/install/$step"
+  if [[ "$step" == 70-dotfiles.sh && "$preserve_zsh" == true ]]; then
+    "$repo_dir/install/$step" --preserve-zsh
+  else
+    "$repo_dir/install/$step"
+  fi
   if [[ "$step" == 10-brew.sh ]] && ! command -v brew >/dev/null 2>&1; then
-    for brew_path in /home/linuxbrew/.linuxbrew/bin/brew "$HOME/.linuxbrew/bin/brew"; do
+    for brew_path in \
+      /opt/homebrew/bin/brew \
+      /usr/local/bin/brew \
+      /home/linuxbrew/.linuxbrew/bin/brew \
+      "$HOME/.linuxbrew/bin/brew"; do
       if [[ -x "$brew_path" ]]; then
         eval "$("$brew_path" shellenv)"
         break

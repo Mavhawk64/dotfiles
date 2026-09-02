@@ -8,23 +8,9 @@ for tool in "${tools[@]}"; do
 done
 
 if (( ${#missing[@]} > 0 )); then
-  command -v brew >/dev/null 2>&1 || {
-    echo "Homebrew is required to install: ${missing[*]}" >&2
-    exit 1
-  }
-  brew_packages=()
-  for tool in "${missing[@]}"; do
-    if [[ "$tool" == terraform ]]; then
-      brew tap hashicorp/tap
-      if brew commands | grep -Fxq trust; then
-        brew trust --formula hashicorp/tap/terraform
-      fi
-      brew install hashicorp/tap/terraform
-    else
-      brew_packages+=("$tool")
-    fi
-  done
-  (( ${#brew_packages[@]} == 0 )) || brew install "${brew_packages[@]}"
+  echo "Missing developer tools after Homebrew Bundle: ${missing[*]}" >&2
+  echo "Check the Brewfile installation output and rerun install/10-brew.sh." >&2
+  exit 1
 else
   echo "Developer tools are installed."
 fi
