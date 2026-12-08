@@ -57,7 +57,7 @@ Native package managers install the compiler toolchain and baseline utilities ne
 
 The language installer adds rustup, configures Homebrew-managed Juliaup with the current Julia release, then installs cargo-watch, bacon, cargo-nextest, and cargo-update for every workstation.
 
-The AI module installs or updates Codex CLI, Claude Code, Google's Antigravity CLI (`agy`), and Devin CLI. Each tool still requires its own authentication after installation. Devin authentication is deliberately deferred until you run `devin`. Antigravity is installed with Google's official `https://antigravity.google/cli/install.sh` bootstrapper.
+The AI module installs or updates Codex CLI, Claude Code, Google's Antigravity CLI (`agy`), Devin CLI, unified Grok Build / Cursor CLI (`grok`), and OpenCode 2 (`opencode` / `opencode2`, supporting OpenCode Go). Each tool still requires its own authentication after installation. Devin authentication is deliberately deferred until you run `devin`. Antigravity is installed with Google's official `https://antigravity.google/cli/install.sh` bootstrapper.
 
 ## Zsh and local overrides
 
@@ -99,7 +99,7 @@ Run:
 ~/dotfiles/scripts/update-all.sh
 ```
 
-The updater detects the distribution and only invokes update mechanisms that are installed. It covers native packages, Homebrew, rustup, supported Cargo updates, uv, global npm packages, GitHub CLI extensions, and juliaup. A missing optional tool is skipped; an actual update failure is reported after the remaining update mechanisms run.
+The updater detects the distribution and only invokes update mechanisms that are installed. It covers native packages, Homebrew, rustup, supported Cargo updates, uv, global npm packages, GitHub CLI extensions, juliaup, and Grok Build. A missing optional tool is skipped; an actual update failure is reported after the remaining update mechanisms run.
 
 ## Updating every WSL distribution
 
