@@ -38,6 +38,11 @@ backup_link() {
   ln -s "$source_path" "$target_path"
 }
 
+if [[ "${DOTFILES_GIT_IDENTITY_CONFIGURED:-0}" != 1 ]]; then
+  # shellcheck source=../scripts/configure-git-identity.sh
+  source "$repo_dir/scripts/configure-git-identity.sh"
+  configure_git_identity "$repo_dir"
+fi
 backup_link "$repo_dir/git/.gitconfig" "$HOME/.gitconfig"
 
 if [[ "$preserve_zsh" == true ]]; then
