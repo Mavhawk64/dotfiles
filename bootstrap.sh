@@ -37,6 +37,10 @@ while (( $# > 0 )); do
 done
 
 source "$repo_dir/scripts/detect-distro.sh"
+# shellcheck source=scripts/configure-git-identity.sh
+source "$repo_dir/scripts/configure-git-identity.sh"
+configure_git_identity "$repo_dir"
+export DOTFILES_GIT_IDENTITY_CONFIGURED=1
 
 steps=(
   00-packages.sh
