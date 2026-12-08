@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+grok_installer=""
 claude_installer=""
 antigravity_installer=""
 devin_installer=""
 devin_installer_without_setup=""
 cleanup() {
+  [[ -z "$grok_installer" ]] || rm -f "$grok_installer"
   [[ -z "$claude_installer" ]] || rm -f "$claude_installer"
   [[ -z "$antigravity_installer" ]] || rm -f "$antigravity_installer"
   [[ -z "$devin_installer" ]] || rm -f "$devin_installer"
@@ -83,3 +85,21 @@ sed '$d' "$devin_installer" > "$devin_installer_without_setup"
 mv "$devin_installer_without_setup" "$devin_installer"
 devin_installer_without_setup=""
 bash "$devin_installer"
+
+# Grok Build and Cursor now share the unified CLI installer.
+if command -v grok >/dev/null 2>&1; then
+  echo "Updating Grok Build..."
+  grok update --channel unified
+elif command -v cursor-agent >/dev/null 2>&1; then
+  echo "Updating Cursor to unified Grok Build..."
+  cursor-agent update --channel grok
+else
+  echo "Installing unified Grok Build / Cursor CLI..."
+  grok_installer="$(mktemp)"
+  curl --fail --silent --show-error --location \
+    https://x.ai/cli/unified/install.sh --output "$grok_installer"
+  bash "$grok_installer"
+fi
+
+# OpenCode 2 provides the CLI used with OpenCode Go; login remains manual.
+install_or_update_npm_cli opencode2 @opencode/cli
