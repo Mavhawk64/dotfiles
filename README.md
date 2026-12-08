@@ -65,7 +65,9 @@ The existing prompt behavior is preserved: Debian has no distro badge, while Arc
 
 Machine-specific shell settings belong in `~/.config/zsh/local.zsh`. Bootstrap creates it from `zsh/local.zsh.example` once and never overwrites it.
 
-The repository manages `~/.gitconfig`. Put per-machine Git settings in `~/.gitconfig.local`; the managed config includes that file automatically.
+The repository manages `~/.gitconfig` but contains no personal commit identity. Bootstrap asks for your Git name and email before installing packages and saves them in `~/.gitconfig.local`; the managed config includes that file automatically. On reruns, you can keep or replace an existing identity. If you previously inherited the repository author's identity through the old managed configuration, enter your own details when prompted. Existing per-machine Git settings are preserved in the local file.
+
+For non-interactive installations, provide `DOTFILES_GIT_NAME` and `DOTFILES_GIT_EMAIL` as environment variables if no valid local identity exists. GitHub's noreply email is supported. These settings control commit authorship, not GitHub authentication.
 
 To keep a machine's existing Zsh and Oh My Zsh setup completely untouched while still running the rest of the bootstrap, use:
 
