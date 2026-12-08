@@ -1,6 +1,5 @@
 [user]
-    name = Maverick Berkland
-    email = mavberk@gmail.com
+    useConfigOnly = true
 
 [init]
     defaultBranch = main
