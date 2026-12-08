@@ -66,6 +66,11 @@ fi
 command -v npm >/dev/null 2>&1 && run_update "global npm packages" npm update --global
 command -v agy >/dev/null 2>&1 && run_update "Antigravity CLI" agy update
 command -v claude >/dev/null 2>&1 && run_update "Claude Code" claude update
+if command -v grok >/dev/null 2>&1; then
+  run_update "Grok Build" grok update
+elif command -v cursor-agent >/dev/null 2>&1; then
+  run_update "Cursor CLI migration" cursor-agent update --channel grok
+fi
 command -v gh >/dev/null 2>&1 && run_update "GitHub CLI extensions" gh extension upgrade --all
 command -v juliaup >/dev/null 2>&1 && run_update Julia juliaup update
 
